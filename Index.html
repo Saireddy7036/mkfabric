@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Fabric</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #cd6829;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #cd6829;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #cd6829;
+        }
+
+        .nav-links a.active {
+            color: #cd6829;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon,
+        .user-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon:hover,
+        .user-icon:hover {
+            color: #cd6829;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #cd6829;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff" fill-opacity="0.05" points="0,1000 1000,0 1000,1000"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #cd6829;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease 0.4s both;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .collections {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .collection-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .collection-image {
+            height: 300px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .collection-image::before {
+            content: attr(data-label);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .collection-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .collection-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .collection-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .explore-btn {
+            background: transparent;
+            color: #cd6829;
+            border: 2px solid #cd6829;
+            padding: 0.75rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .explore-btn:hover {
+            background: #cd6829;
+            color: white;
+        }
+
+        .featured-products {
+            padding: 5rem 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 320px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-image::before {
+            content: attr(data-label);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #333;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: #cd6829;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #cd6829;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: #cd6829;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #cd6829;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #cd6829;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #b8941f;
+        }
+
+        .page-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 1rem 0;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            color: #cd6829;
+        }
+
+        .cart-container {
+            padding: 2rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            background: white;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 300;
+            margin-right: 1rem;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+        }
+
+        .cart-summary {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #cd6829;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #b8941f;
+        }
+
+        .info-section {
+            padding: 2rem 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .info-card h3 {
+            color: #cd6829;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-card li:before {
+            content: '✓ ';
+            color: #cd6829;
+            font-weight: bold;
+        }
+
+        .info-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .info-card th,
+        .info-card td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-card th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #cd6829;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+            .mobile-menu {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a class="logo" onclick="showPage('home'); return false;">MK Fabric</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home'); return false;">Home</a></li>
+                <li><a onclick="showPage('collections'); return false;">Collections</a></li>
+                <li><a onclick="showPage('sarees'); return false;">Sarees</a></li>
+                <li><a onclick="showPage('western'); return false;">Dresses</a></li>
+                <li><a onclick="showPage('preorder'); return false;">Preorder</a></li>
+                <li><a onclick="showPage('contact'); return false;">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="user-icon" onclick="showLoginModal()">👤</div>
+                <div class="cart-icon" onclick="showPage('cart')">
+                    🛍️
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <div id="homePage">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Elegance Redefined</h1>
+                <p>Discover the finest collection of sarees, ethnic wear, and western dresses crafted for the modern woman</p>
+                <button class="cta-button" onclick="showPage('collections')">Explore Collections</button>
+            </div>
+        </section>
+
+        <section class="collections">
+            <div class="container">
+                <h2 class="section-title">Our Collections</h2>
+                <div class="collection-grid">
+                    <div class="collection-card" onclick="showPage('sarees')">
+                        <div class="collection-image" data-label="Sarees Collection" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+                            <img src="images/sarees/saree2.png" alt="Sarees Collection" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Sarees</h3>
+                            <p>Traditional elegance meets contemporary style in our exquisite saree collection</p>
+                            <button class="explore-btn" onclick="event.stopPropagation(); showPage('sarees')">Explore Sarees</button>
+                        </div>
+                    </div>
+
+                    <div class="collection-card" onclick="showPage('ethnic')">
+                        <div class="collection-image" data-label="Ethnic Wear" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                            <img src="images/ethnic/collection.png" alt="Ethnic Wear Collection" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Ethnic Wear</h3>
+                            <p>Celebrate culture with our stunning collection of ethnic wear for every occasion</p>
+                            <button class="explore-btn" onclick="event.stopPropagation(); showPage('ethnic')">Explore Ethnic</button>
+                        </div>
+                    </div>
+
+                    <div class="collection-card" onclick="showPage('western')">
+                        <div class="collection-image" data-label="Western Dresses" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <img src="images/western/collection.png" alt="Western Dresses Collection" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Western Dresses</h3>
+                            <p>Modern sophistication with our curated selection of western dresses</p>
+                            <button class="explore-btn" onclick="event.stopPropagation(); showPage('western')">Explore Western</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="product-grid" id="featuredProducts"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Collections Page -->
+    <div id="collectionsPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>All Collections</h1>
+                <p>Discover our complete range of fashion collections</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Collections
+            </div>
+        </div>
+
+        <section class="collections">
+            <div class="container">
+                <div class="collection-grid">
+                    <div class="collection-card" onclick="showPage('sarees')">
+                        <div class="collection-image" data-label="Sarees" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+                            <img src="images/sarees/saree1.png" alt="Sarees" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Sarees</h3>
+                            <p>Silk, Cotton, Designer, Wedding, Party & Casual Sarees</p>
+                            <button class="explore-btn">View All Sarees</button>
+                        </div>
+                    </div>
+
+                    <div class="collection-card" onclick="showPage('ethnic')">
+                        <div class="collection-image" data-label="Ethnic Wear" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                            <img src="images/ethnic/collection.png" alt="Ethnic Wear" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Ethnic Wear</h3>
+                            <p>Kurtas, Lehengas, Anarkalis, Palazzo Sets</p>
+                            <button class="explore-btn">View Ethnic Wear</button>
+                        </div>
+                    </div>
+
+                    <div class="collection-card" onclick="showPage('western')">
+                        <div class="collection-image" data-label="Western Dresses" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <img src="images/western/collection.png" alt="Western Dresses" style="opacity: 0.7;">
+                        </div>
+                        <div class="collection-info">
+                            <h3>Western Dresses</h3>
+                            <p>Casual, Party, Office & Evening Dresses</p>
+                            <button class="explore-btn">View Western Wear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sarees Page -->
+    <div id="sareesPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Sarees Collection</h1>
+                <p>Traditional elegance for every occasion</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > <a onclick="showPage('collections')">Collections</a> > Sarees
+            </div>
+        </div>
+
+        <section class="featured-products">
+            <div class="container">
+                <div class="product-grid" id="sareesProducts"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Ethnic Wear Page -->
+    <div id="ethnicPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Ethnic Wear</h1>
+                <p>Cultural elegance redefined</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > <a onclick="showPage('collections')">Collections</a> > Ethnic Wear
+            </div>
+        </div>
+
+        <section class="featured-products">
+            <div class="container">
+                <div class="product-grid" id="ethnicProducts"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Western Dresses Page -->
+    <div id="westernPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Western Dresses</h1>
+                <p>Modern sophistication and style</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > <a onclick="showPage('collections')">Collections</a> > Western Dresses
+            </div>
+        </div>
+
+        <section class="featured-products">
+            <div class="container">
+                <div class="product-grid" id="westernProducts"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Preorder Information Page -->
+    <div id="preorderPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Preorder Information</h1>
+                <p>Everything you need to know about our preorder process</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Preorder Info
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="info-card">
+                    <h3>How Preordering Works</h3>
+                    <ul>
+                        <li>Browse our collections and select your favorite items</li>
+                        <li>Add items to your cart (no prices displayed initially)</li>
+                        <li>Login or create an account</li>
+                        <li>Fill in your complete details and submit preorder</li>
+                        <li>Our team will contact you within 24 hours with pricing and confirmation</li>
+                        <li>Make payment after price confirmation</li>
+                        <li>Your items will be prepared and shipped to you</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Why Preorder?</h3>
+                    <ul>
+                        <li>Get access to exclusive designs before they're publicly available</li>
+                        <li>Personalized service and custom sizing options</li>
+                        <li>Special discounts and early bird offers</li>
+                        <li>Priority in limited edition collections</li>
+                        <li>Flexible payment options</li>
+                        <li>Quality assurance and satisfaction guarantee</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Delivery Timeline</h3>
+                    <ul>
+                        <li>Preorder confirmation: Within 24 hours</li>
+                        <li>Production time: 7-14 business days</li>
+                        <li>Shipping: 3-7 business days</li>
+                        <li>Total timeline: 2-3 weeks from confirmation</li>
+                        <li>Express delivery available on request</li>
+                        <li>Free shipping on orders above £50</li>
+                    </ul>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Need Help with Preorder?</h3>
+                    <p>Our customer service team is here to assist you</p>
+                    <p><strong>📞 +44 7368325009</strong></p>
+                    <p><strong>✉️ info@mkfabric.co.uk</strong></p>
+                    <p><strong>💬 WhatsApp: +44 7368325009</strong></p>
+                    <button class="cta-button" onclick="showPage('collections')" style="margin-top: 1rem;">Start Preordering</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Size Guide Page -->
+    <div id="sizeguidePage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Size Guide</h1>
+                <p>Find your perfect fit</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Size Guide
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="info-card">
+                    <h3>Saree Blouse Measurements</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Bust (inches)</th>
+                                <th>Waist (inches)</th>
+                                <th>Shoulder (inches)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>XS</td>
+                                <td>32-34</td>
+                                <td>26-28</td>
+                                <td>14-14.5</td>
+                            </tr>
+                            <tr>
+                                <td>S</td>
+                                <td>34-36</td>
+                                <td>28-30</td>
+                                <td>14.5-15</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>36-38</td>
+                                <td>30-32</td>
+                                <td>15-15.5</td>
+                            </tr>
+                            <tr>
+                                <td>L</td>
+                                <td>38-40</td>
+                                <td>32-34</td>
+                                <td>15.5-16</td>
+                            </tr>
+                            <tr>
+                                <td>XL</td>
+                                <td>40-42</td>
+                                <td>34-36</td>
+                                <td>16-16.5</td>
+                            </tr>
+                            <tr>
+                                <td>XXL</td>
+                                <td>42-44</td>
+                                <td>36-38</td>
+                                <td>16.5-17</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>Ethnic Wear Size Chart</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Bust (inches)</th>
+                                <th>Waist (inches)</th>
+                                <th>Hip (inches)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>XS</td>
+                                <td>32-34</td>
+                                <td>26-28</td>
+                                <td>34-36</td>
+                            </tr>
+                            <tr>
+                                <td>S</td>
+                                <td>34-36</td>
+                                <td>28-30</td>
+                                <td>36-38</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>36-38</td>
+                                <td>30-32</td>
+                                <td>38-40</td>
+                            </tr>
+                            <tr>
+                                <td>L</td>
+                                <td>38-40</td>
+                                <td>32-34</td>
+                                <td>40-42</td>
+                            </tr>
+                            <tr>
+                                <td>XL</td>
+                                <td>40-42</td>
+                                <td>34-36</td>
+                                <td>42-44</td>
+                            </tr>
+                            <tr>
+                                <td>XXL</td>
+                                <td>42-44</td>
+                                <td>36-38</td>
+                                <td>44-46</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>Western Dresses Size Chart</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Bust (inches)</th>
+                                <th>Waist (inches)</th>
+                                <th>Hip (inches)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>XS (2-4)</td>
+                                <td>32-33</td>
+                                <td>24-25</td>
+                                <td>34-35</td>
+                            </tr>
+                            <tr>
+                                <td>S (6-8)</td>
+                                <td>34-35</td>
+                                <td>26-27</td>
+                                <td>36-37</td>
+                            </tr>
+                            <tr>
+                                <td>M (10-12)</td>
+                                <td>36-37</td>
+                                <td>28-29</td>
+                                <td>38-39</td>
+                            </tr>
+                            <tr>
+                                <td>L (14-16)</td>
+                                <td>38-39</td>
+                                <td>30-31</td>
+                                <td>40-41</td>
+                            </tr>
+                            <tr>
+                                <td>XL (18-20)</td>
+                                <td>40-42</td>
+                                <td>32-34</td>
+                                <td>42-44</td>
+                            </tr>
+                            <tr>
+                                <td>XXL (22-24)</td>
+                                <td>44-46</td>
+                                <td>36-38</td>
+                                <td>46-48</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>How to Measure Yourself</h3>
+                    <ul>
+                        <li><strong>Bust:</strong> Measure around the fullest part of your bust</li>
+                        <li><strong>Waist:</strong> Measure around your natural waistline</li>
+                        <li><strong>Hip:</strong> Measure around the fullest part of your hips</li>
+                        <li><strong>Shoulder:</strong> Measure from one shoulder point to the other</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Care Instructions Page -->
+    <div id="carePage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Care Instructions</h1>
+                <p>Keep your garments looking beautiful</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Care Instructions
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="info-card">
+                    <h3>Saree Care</h3>
+                    <ul>
+                        <li>Silk Sarees: Dry clean only, store in muslin cloth</li>
+                        <li>Cotton Sarees: Hand wash or gentle machine wash</li>
+                        <li>Georgette/Chiffon: Dry clean recommended</li>
+                        <li>Avoid direct sunlight when drying</li>
+                        <li>Iron on reverse side with appropriate temperature</li>
+                        <li>Store with acid-free tissue paper between folds</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Ethnic Wear Care</h3>
+                    <ul>
+                        <li>Anarkalis & Lehengas: Dry clean only</li>
+                        <li>Cotton Kurtas: Machine washable in cold water</li>
+                        <li>Turn inside out before washing</li>
+                        <li>Avoid bleach or harsh chemicals</li>
+                        <li>Air dry in shade</li>
+                        <li>Store in breathable garment bags</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Western Dresses Care</h3>
+                    <ul>
+                        <li>Party Dresses: Dry clean to maintain shape</li>
+                        <li>Casual Dresses: Follow care label instructions</li>
+                        <li>Sequin/Beaded: Spot clean or dry clean only</li>
+                        <li>Hang on padded hangers</li>
+                        <li>Store away from direct sunlight</li>
+                        <li>Steam rather than iron when possible</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Return Policy Page -->
+    <div id="returnPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Return & Exchange Policy</h1>
+                <p>Your satisfaction is our priority</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Return Policy
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="info-card">
+                    <h3>Return Policy Overview</h3>
+                    <ul>
+                        <li>We accept returns within 7 days of delivery</li>
+                        <li>Items must be unused, unworn with all tags attached</li>
+                        <li>Original packaging must be intact</li>
+                        <li>Refunds processed within 7-10 business days</li>
+                        <li>Custom-made items cannot be returned</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>How to Return</h3>
+                    <ul>
+                        <li>Contact customer service within 7 days</li>
+                        <li>Provide order ID and reason for return</li>
+                        <li>Receive return authorization</li>
+                        <li>Pack securely in original packaging</li>
+                        <li>Ship using trackable method</li>
+                        <li>Refund processed after inspection</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Contact for Returns</h3>
+                    <p><strong>📞 +44 7368325009</strong></p>
+                    <p><strong>✉️ info@mkfabric.co.uk</strong></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>We'd love to hear from you</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Contact
+            </div>
+        </div>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="contact-form">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: #cd6829;">Get In Touch</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name:</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address:</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number:</label>
+                            <input type="tel" id="contactPhone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject:</label>
+                            <input type="text" id="contactSubject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message:</label>
+                            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div class="info-card">
+                        <h3>Visit Our Store</h3>
+                        <p>📍 MK Fabric<br>Ilford Market<br>High Road<br>Ilford<br>IG1 1BY</p>
+
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Contact Information</h3>
+                        <p>📞 Phone: +44 7368325009</p>
+                        <p>📱 WhatsApp: +44 7368325009</p>
+                        <p>✉️ Email: info@mkfabric.co.uk</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cartPage" class="page-content hidden">
+        <div class="page-hero">
+            <div class="container">
+                <h1>Your Cart</h1>
+                <p>Review your selected items</p>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <div class="container">
+                <a onclick="showPage('home')">Home</a> > Cart
+            </div>
+        </div>
+
+        <div class="container cart-container">
+            <div id="cartItems"></div>
+
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <h3>Order Summary</h3>
+                <p><strong>Total Items: <span id="totalItems">0</span></strong></p>
+                <p style="margin-top: 1rem; color: #666;">*Prices will be shared after preorder confirmation</p>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Preorder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login / Sign Up</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login / Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Preorder Details</h2>
+            <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;">Fields marked with <span style="color: red;">*</span> are mandatory</p>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name: <span style="color: red;">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="emailCheckout">Email Address: <span style="color: red;">*</span></label>
+                    <input type="email" id="emailCheckout" name="email" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number (with country code): <span style="color: red;">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+44 7368325009" pattern="^\+?[0-9]{10,15}$" title="Please enter a valid phone number with country code (10-15 digits)" required>
+                    <small style="color: #666; font-size: 0.85rem;">Example: +44 7368325009 or +91 9876543210</small>
+                </div>
+
+                <h3 style="color: #cd6829; margin: 1.5rem 0 1rem; font-size: 1.2rem;">Delivery Address</h3>
+
+                <div class="form-group">
+                    <label for="houseNumber">House/Flat/Door Number: <span style="color: red;">*</span></label>
+                    <input type="text" id="houseNumber" name="houseNumber" placeholder="e.g., 123, Flat 4B, Door No. 45" required>
+                </div>
+                <div class="form-group">
+                    <label for="street">Street/Road Name: <span style="color: red;">*</span></label>
+                    <input type="text" id="street" name="street" placeholder="Enter street or road name" required>
+                </div>
+                <div class="form-group">
+                    <label for="landmark">Landmark:</label>
+                    <input type="text" id="landmark" name="landmark" placeholder="e.g., Near City Mall, Opposite Park (Optional)">
+                </div>
+                <div class="form-group">
+                    <label for="city">City/Town: <span style="color: red;">*</span></label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                </div>
+                <div class="form-group">
+                    <label for="county">County/State:</label>
+                    <input type="text" id="county" name="county" placeholder="Enter county or state (Optional)">
+                </div>
+                <div class="form-group">
+                    <label for="postcode">Postcode/ZIP: <span style="color: red;">*</span></label>
+                    <input type="text" id="postcode" name="postcode" placeholder="e.g., SS13 3DU" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country: <span style="color: red;">*</span></label>
+                    <select id="country" name="country" required>
+                        <option value="">Select Country</option>
+                        <option value="United Kingdom" selected>United Kingdom</option>
+                        <option value="India">India</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Ireland">Ireland</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Instructions or Additional Details:</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any special delivery instructions or preferences (Optional)"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitPreorder">Place Preorder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MK Fabric</h3>
+                    <p>Your premier destination for elegant sarees, ethnic wear, and western dresses.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a onclick="showPage('home')">Home</a>
+                    <a onclick="showPage('collections')">Collections</a>
+                    <a onclick="showPage('sarees')">Sarees</a>
+                    <a onclick="showPage('western')">Western Dresses</a>
+                    <a onclick="showPage('ethnic')">Ethnic Wear</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a onclick="showPage('preorder')">Preorder Info</a>
+                    <a onclick="showPage('contact')">Contact Us</a>
+                    <a onclick="showPage('sizeguide')">Size Guide</a>
+                    <a onclick="showPage('care')">Care Instructions</a>
+                    <a onclick="showPage('return')">Return Policy</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>📍 MK fabric<br>Ilford Market<br>High Road<br>Ilford<br>IG1 1BY</p>
+                    <p>📞 +44 7368325009</p>
+                    <p>✉️info@mkfabric.co.uk</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MK fabric. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = {
+            sarees: [{
+                    id: 1,
+                    name: "Kanjivaram Silk Saree - Royal Blue",
+                    category: "sarees",
+                    type: "Silk Saree",
+                    description: "Pure Kanjivaram silk with traditional gold zari border",
+                    image: "images/sarees/saree1.png"
+                },
+                {
+                    id: 2,
+                    name: "Banarasi Silk Saree - Deep Red",
+                    category: "sarees",
+                    type: "Silk Saree",
+                    description: "Handwoven Banarasi silk with intricate brocade work",
+                    image: "images/sarees/Banarasi Silk Saree - Deep Red.jpg"
+                },
+                {
+                    id: 3,
+                    name: "Tussar Silk Saree - Golden",
+                    category: "sarees",
+                    type: "Silk Saree",
+                    description: "Elegant tussar silk with natural golden texture",
+                    image: "images/sarees/Tussar Silk Saree- Golden.jpg"
+                },
+                {
+                    id: 4,
+                    name: "Handloom Cotton Saree - Block Print",
+                    category: "sarees",
+                    type: "Cotton Saree",
+                    description: "Hand block printed cotton with natural dyes",
+                    image: "images/sarees/Handloom Cotton Saree Block print.jpg"
+                },
+                {
+                    id: 5,
+                    name: "Khadi Cotton Saree - Striped",
+                    category: "sarees",
+                    type: "Cotton Saree",
+                    description: "Pure khadi cotton with traditional stripe pattern",
+                    image: "images/sarees/Khadi Cotton Saree Striped.jpg"
+                },
+                {
+                    id: 6,
+                    name: "Organic Cotton Saree - Floral",
+                    category: "sarees",
+                    type: "Cotton Saree",
+                    description: "Eco-friendly organic cotton with floral motifs",
+                    image: "images/sarees/Organic Cotten Saree Floral.jpg"
+                },
+                {
+                    id: 7,
+                    name: "Georgette Saree - Embroidered Pearl",
+                    category: "sarees",
+                    type: "Georgette Saree",
+                    description: "Flowing georgette with heavy pearl embroidery",
+                    image: "images/sarees/Georgette saree Embroidered pearl (1).jpg"
+                },
+                {
+                    id: 8,
+                    name: "Georgette Saree - Digital Print",
+                    category: "sarees",
+                    type: "Georgette Saree",
+                    description: "Modern digital printed georgette with vibrant colors",
+                    image: "images/sarees/Georgeete saree digital print.jpg"
+                },
+                {
+                    id: 9,
+                    name: "Georgette Saree - Stone Work",
+                    category: "sarees",
+                    type: "Georgette Saree",
+                    description: "Party wear georgette with stone and sequin work",
+                    image: "images/sarees/Georgette Saree - Stone Work (1).jpg"
+                },
+                {
+                    id: 10,
+                    name: "Chiffon Saree - Gradient Ombre",
+                    category: "sarees",
+                    type: "Chiffon Saree",
+                    description: "Lightweight chiffon with beautiful gradient effect",
+                    image: "images/sarees/Chiffon saree- Grandient Ombre.jpg"
+                },
+                {
+                    id: 11,
+                    name: "Chiffon Saree - Lace Border",
+                    category: "sarees",
+                    type: "Chiffon Saree",
+                    description: "Elegant chiffon with intricate lace border work",
+                    image: "images/sarees/Chiffon Saree Lace Border.jpg"
+                },
+                {
+                    id: 12,
+                    name: "Chiffon Saree - Ruffle Design",
+                    category: "sarees",
+                    type: "Chiffon Saree",
+                    description: "Modern chiffon saree with trendy ruffle detailing",
+                    image: "images/sarees/Chiffon Saree Ruffle Design.jpg"
+                },
+                {
+                    id: 13,
+                    name: "Designer Saree - Bridal Collection",
+                    category: "sarees",
+                    type: "Designer Saree",
+                    description: "Heavily embellished designer saree for weddings",
+                    image: "images/sarees/Chiffon Saree Ruffle Design.jpg"
+                },
+                {
+                    id: 14,
+                    name: "Designer Saree - Party Wear Sequin",
+                    category: "sarees",
+                    type: "Designer Saree",
+                    description: "Contemporary designer saree with all-over sequins",
+                    image: "images/sarees/Designer Saree Bridal Collection.jpg"
+                },
+                {
+                    id: 15,
+                    name: "Designer Saree - Indo Western Fusion",
+                    category: "sarees",
+                    type: "Designer Saree",
+                    description: "Fusion designer saree with modern draping style",
+                    image: "images/sarees/Designer Saree Party Wear Sequin.jpg"
+                },
+                {
+                    id: 16,
+                    name: "Net Saree - Heavy Embroidery",
+                    category: "sarees",
+                    type: "Net Saree",
+                    description: "Elegant net saree with heavy thread embroidery",
+                    image: "images/sarees/Designer saree Indo Western Fusion.jpg"
+                },
+                {
+                    id: 17,
+                    name: "Net Saree - Sequin Party Wear",
+                    category: "sarees",
+                    type: "Net Saree",
+                    description: "Glamorous net saree with sequin and stone work",
+                    image: "images/sarees/Net Saree Heavy Embroidery.jpg"
+                },
+                {
+                    id: 18,
+                    name: "Net Saree - Floral Applique",
+                    category: "sarees",
+                    type: "Net Saree",
+                    description: "Beautiful net saree with floral applique work",
+                    image: "images/sarees/Net Saree Sequin Party Wear.jpg"
+                },
+                {
+                    id: 19,
+                    name: "Patola Silk Saree - Traditional",
+                    category: "sarees",
+                    type: "Patola Saree",
+                    description: "Authentic double ikat Patola silk saree",
+                    image: "images/sarees/Net Saree Floral Applique.jpg"
+                },
+                {
+                    id: 20,
+                    name: "Patola Print Saree - Modern",
+                    category: "sarees",
+                    type: "Patola Saree",
+                    description: "Modern Patola print saree with vibrant colors",
+                    image: "images/sarees/Patola Print Saree - Modern.jpeg"
+                },
+                {
+                    id: 21,
+                    name: "Bandhani Saree - Rajasthani Style",
+                    category: "sarees",
+                    type: "Bandhani Saree",
+                    description: "Traditional Rajasthani Bandhani tie-dye saree",
+                    image: "images/sarees/Bandhani Saree Rajasthani style.jpg"
+                },
+                {
+                    id: 22,
+                    name: "Bandhani Saree - Gujrati Pattern",
+                    category: "sarees",
+                    type: "Bandhani Saree",
+                    description: "Authentic Gujrati Bandhani with mirror work",
+                    image: "images/sarees/Bandhani Saree Gujrati pattern.jpg"
+                },
+                {
+                    id: 23,
+                    name: "Linen Saree - Casual Wear",
+                    category: "sarees",
+                    type: "Linen Saree",
+                    description: "Comfortable linen saree for everyday elegance",
+                    image: "images/sarees/Linen Saree Casual Wear.jpg"
+                },
+                {
+                    id: 24,
+                    name: "Linen Saree - Contemporary",
+                    category: "sarees",
+                    type: "Linen Saree",
+                    description: "Modern linen saree with minimalist design",
+                    image: "images/sarees/Linen Saree Contemporary.jpg"
+                }
+            ],
+
+            ethnic: [{
+                    id: 25,
+                    name: "Heavy Anarkali - Bridal Red",
+                    category: "ethnic",
+                    type: "Anarkali Suit",
+                    description: "Heavily embroidered bridal anarkali with dupatta",
+                    image: "images/ethnic/Heavy Anarkali- bridal red.jpg"
+                },
+                {
+                    id: 26,
+                    name: "Party Anarkali - Navy Blue Velvet",
+                    category: "ethnic",
+                    type: "Anarkali Suit",
+                    description: "Elegant velvet party wear anarkali with stone work",
+                    image: "images/ethnic/party Anarkali Navy Blue Velvet.jpg"
+                },
+                {
+                    id: 27,
+                    name: "Floor Length Anarkali - Pink Georgette",
+                    category: "ethnic",
+                    type: "Anarkali Suit",
+                    description: "Long floor length anarkali with floral embroidery",
+                    image: "images/ethnic/Floor lenght Anarkali pink georgetter.jpg"
+                },
+                {
+                    id: 28,
+                    name: "Cotton Anarkali - Daily Wear",
+                    category: "ethnic",
+                    type: "Anarkali Suit",
+                    description: "Comfortable cotton anarkali for casual occasions",
+                    image: "images/ethnic/Cotton Anarkali Daily wear.jpg"
+                },
+                {
+                    id: 29,
+                    name: "Bridal Lehenga - Heavy Zardozi",
+                    category: "ethnic",
+                    type: "Lehenga Choli",
+                    description: "Stunning bridal lehenga with traditional zardozi work",
+                    image: "images/ethnic/Bridal Lehenga Heavy zardozi.jpg"
+                },
+                {
+                    id: 30,
+                    name: "Party Lehenga - Sequin Net",
+                    category: "ethnic",
+                    type: "Lehenga Choli",
+                    description: "Glamorous party lehenga with all-over sequins",
+                    image: "images/ethnic/Party Lehenga Sequin net.jpg"
+                },
+                {
+                    id: 31,
+                    name: "Crop Top Lehenga - Modern Style",
+                    category: "ethnic",
+                    type: "Lehenga Choli",
+                    description: "Contemporary crop top style lehenga set",
+                    image: "images/ethnic/Crop Top Lehenga Modern Style.jpg"
+                },
+                {
+                    id: 32,
+                    name: "A-Line Lehenga - Traditional Print",
+                    category: "ethnic",
+                    type: "Lehenga Choli",
+                    description: "Classic A-line lehenga with traditional motifs",
+                    image: "images/ethnic/A-line Lehenga Traditional print.jpg"
+                },
+                {
+                    id: 33,
+                    name: "Printed Palazzo Set - Cotton Comfort",
+                    category: "ethnic",
+                    type: "Palazzo Set",
+                    description: "Comfortable cotton palazzo with printed kurta",
+                    image: "images/ethnic/Printed Palazzo set cotton comfort.jpg"
+                },
+                {
+                    id: 34,
+                    name: "Embroidered Palazzo Set - Party Wear",
+                    category: "ethnic",
+                    type: "Palazzo Set",
+                    description: "Elegant palazzo set with hand embroidery work",
+                    image: "images/ethnic/Embroidered Palazzo set party wear.jpg"
+                },
+                {
+                    id: 35,
+                    name: "Straight Cut Palazzo Set - Office Wear",
+                    category: "ethnic",
+                    type: "Palazzo Set",
+                    description: "Modern straight cut palazzo with formal kurti",
+                    image: "images/ethnic/Stright cut palazzo set Office wear.jpg"
+                },
+                {
+                    id: 36,
+                    name: "Flared Palazzo Set - Festive Collection",
+                    category: "ethnic",
+                    type: "Palazzo Set",
+                    description: "Festive palazzo set with flared bottom design",
+                    image: "images/ethnic/falred palazzo set festive collection.jpg"
+                },
+                {
+                    id: 37,
+                    name: "Heavy Sharara Set - Wedding Special",
+                    category: "ethnic",
+                    type: "Sharara Set",
+                    description: "Heavily embellished sharara for wedding functions",
+                    image: "images/ethnic/Heavy sharara set wedding special.jpg"
+                },
+                {
+                    id: 38,
+                    name: "Party Sharara Set - Georgette Fabric",
+                    category: "ethnic",
+                    type: "Sharara Set",
+                    description: "Flowy georgette sharara perfect for parties",
+                    image: "images/ethnic/party sharara set georgretter fabric.jpg"
+                },
+                {
+                    id: 39,
+                    name: "Casual Sharara Set - Cotton Blend",
+                    category: "ethnic",
+                    type: "Sharara Set",
+                    description: "Comfortable cotton sharara for casual occasions",
+                    image: "images/ethnic/casual sharara set cotton blend.jpg"
+                },
+                {
+                    id: 40,
+                    name: "Velvet Sharara Set - Winter Collection",
+                    category: "ethnic",
+                    type: "Sharara Set",
+                    description: "Luxurious velvet sharara with rich embroidery",
+                    image: "images/ethnic/velvet sharara set winter collection.jpg"
+                },
+                {
+                    id: 41,
+                    name: "Punjabi Salwar Suit - Traditional",
+                    category: "ethnic",
+                    type: "Salwar Kameez",
+                    description: "Classic Punjabi salwar suit with phulkari work",
+                    image: "images/ethnic/Punjabi Salwar Suit - Traditional.jpg"
+                },
+                {
+                    id: 42,
+                    name: "Churidar Suit - Party Wear",
+                    category: "ethnic",
+                    type: "Salwar Kameez",
+                    description: "Elegant churidar suit with heavy dupatta",
+                    image: "images/ethnic/Churidar Suit - Party Wear.jpg"
+                },
+                {
+                    id: 43,
+                    name: "Patiala Suit - Casual Comfort",
+                    category: "ethnic",
+                    type: "Salwar Kameez",
+                    description: "Comfortable Patiala suit for everyday wear",
+                    image: "images/ethnic/Patiala Suit - Casual Comfort.jpg"
+                },
+                {
+                    id: 44,
+                    name: "A-Line Kurta Set - Festive Wear",
+                    category: "ethnic",
+                    type: "Kurta Set",
+                    description: "Elegant A-line kurta with printed dupatta",
+                    image: "images/ethnic/A-Line Kurta Set - Festive Wear.jpg"
+                },
+                {
+                    id: 45,
+                    name: "Straight Kurta Set - Office Collection",
+                    category: "ethnic",
+                    type: "Kurta Set",
+                    description: "Modern straight cut kurta with palazzo pants",
+                    image: "images/ethnic/Straight Kurta Set - Office Collection.jpg"
+                },
+                {
+                    id: 46,
+                    name: "Angrakha Kurta Set - Traditional",
+                    category: "ethnic",
+                    type: "Kurta Set",
+                    description: "Traditional angrakha style kurta with churidar",
+                    image: "images/ethnic/Angrakha Kurta Set - Traditional.jpg"
+                },
+                {
+                    id: 47,
+                    name: "Indo Western Gown - Party Wear",
+                    category: "ethnic",
+                    type: "Indo Western Gown",
+                    description: "Stunning Indo Western gown with jacket",
+                    image: "images/ethnic/Indo Western Gown - Party Wear.jpg"
+                },
+                {
+                    id: 48,
+                    name: "Anarkali Gown - Floor Length",
+                    category: "ethnic",
+                    type: "Indo Western Gown",
+                    description: "Floor length Anarkali gown with embroidery",
+                    image: "images/ethnic/Anarkali Gown - Floor Length.jpg"
+                },
+                {
+                    id: 49,
+                    name: "Cape Style Gown - Designer Collection",
+                    category: "ethnic",
+                    type: "Indo Western Gown",
+                    description: "Modern cape style gown for special occasions",
+                    image: "images/ethnic/Cape Style Gown - Designer Collection.jpg"
+                }
+            ],
+            western: [{
+                    id: 50,
+                    name: "Little Black Dress - Classic",
+                    category: "western",
+                    type: "Cocktail Dress",
+                    description: "Timeless little black dress for evening events",
+                    image: "images/western/Little Black Dress classic cocktail.jpeg"
+                },
+                {
+                    id: 51,
+                    name: "Sequin Cocktail Dress - Gold Shimmer",
+                    category: "western",
+                    type: "Cocktail Dress",
+                    description: "Glamorous gold sequin dress for parties",
+                    image: "images/western/Sequin Cocktail Dress - Gold Shimmer.jpg"
+                },
+                {
+                    id: 52,
+                    name: "Off-Shoulder Cocktail Dress - Burgundy",
+                    category: "western",
+                    type: "Cocktail Dress",
+                    description: "Trendy off-shoulder dress in rich burgundy",
+                    image: "images/western/Off-Shoulder Cocktail Dress - Burgundy.jpg"
+                },
+                {
+                    id: 53,
+                    name: "Floral Maxi Dress - Summer Collection",
+                    category: "western",
+                    type: "Maxi Dress",
+                    description: "Light floral print maxi perfect for summer",
+                    image: "images/western/Floral Maxi Dress - Summer Collection.jpg"
+                },
+                {
+                    id: 54,
+                    name: "Solid Maxi Dress - Elegant Evening",
+                    category: "western",
+                    type: "Maxi Dress",
+                    description: "Elegant solid color maxi with waist belt",
+                    image: "images/western/Solid Maxi Dress - Elegant Evening.jpg"
+                },
+                {
+                    id: 55,
+                    name: "Bohemian Maxi Dress - Beach Wear",
+                    category: "western",
+                    type: "Maxi Dress",
+                    description: "Bohemian style maxi with ethnic prints",
+                    image: "images/western/Bohemian Maxi Dress - Beach Wear.jpg"
+                },
+                {
+                    id: 56,
+                    name: "Sheath Office Dress - Professional Black",
+                    category: "western",
+                    type: "Office Dress",
+                    description: "Professional black sheath dress for workplace",
+                    image: "images/western/Sheath Office Dress - Professional Black.jpg"
+                },
+                {
+                    id: 57,
+                    name: "Shirt Dress - Striped Formal",
+                    category: "western",
+                    type: "Office Dress",
+                    description: "Classic striped shirt dress for office",
+                    image: "images/western/Shirt Dress - Striped Formal.jpg"
+                },
+                {
+                    id: 58,
+                    name: "A-Line Office Dress - Navy Blue",
+                    category: "western",
+                    type: "Office Dress",
+                    description: "Sophisticated navy A-line dress with sleeves",
+                    image: "images/western/A-Line Office Dress - Navy Blue.jpg"
+                },
+                {
+                    id: 59,
+                    name: "Sequin Party Dress - Silver Sparkle",
+                    category: "western",
+                    type: "Party Dress",
+                    description: "Dazzling silver sequin dress for celebrations",
+                    image: "images/western/Sequin Party Dress - Silver Sparkle.jpg"
+                },
+                {
+                    id: 60,
+                    name: "Bodycon Party Dress - Bold Red",
+                    category: "western",
+                    type: "Party Dress",
+                    description: "Bold red bodycon dress for night parties",
+                    image: "images/western/Bodycon Party Dress - Bold Red.jpg"
+                },
+                {
+                    id: 61,
+                    name: "Fit & Flare Party Dress - Pink",
+                    category: "western",
+                    type: "Party Dress",
+                    description: "Fun fit and flare dress in pretty pink",
+                    image: "images/western/Fit & Flare Party Dress - Pink.jpg"
+                },
+                {
+                    id: 62,
+                    name: "Ball Gown - Princess Style",
+                    category: "western",
+                    type: "Evening Gown",
+                    description: "Luxurious ball gown for formal events",
+                    image: "images/western/Ball Gown - Princess Style.jpg"
+                },
+                {
+                    id: 63,
+                    name: "Mermaid Evening Gown - Elegant",
+                    category: "western",
+                    type: "Evening Gown",
+                    description: "Elegant mermaid style evening gown",
+                    image: "images/western/Mermaid Evening Gown - Elegant.jpg"
+                },
+                {
+                    id: 64,
+                    name: "A-Line Evening Gown - With Train",
+                    category: "western",
+                    type: "Evening Gown",
+                    description: "Classic A-line gown with beautiful train",
+                    image: "images/western/A-Line Evening Gown - With Train.jpg"
+                },
+                {
+                    id: 65,
+                    name: "Sundress - Cotton Comfort",
+                    category: "western",
+                    type: "Casual Dress",
+                    description: "Comfortable cotton sundress for everyday",
+                    image: "images/western/Sundress - Cotton Comfort.jpg"
+                },
+                {
+                    id: 66,
+                    name: "Shift Dress - Easy Wear",
+                    category: "western",
+                    type: "Casual Dress",
+                    description: "Easy-wear shift dress for daily comfort",
+                    image: "images/western/Shift Dress - Easy Wear.jpg"
+                },
+                {
+                    id: 67,
+                    name: "T-Shirt Dress - Relaxed Fit",
+                    category: "western",
+                    type: "Casual Dress",
+                    description: "Relaxed t-shirt dress for casual outings",
+                    image: "images/western/T-Shirt Dress - Relaxed Fit.jpg"
+                },
+                {
+                    id: 68,
+                    name: "Midi Dress - Wrap Style",
+                    category: "western",
+                    type: "Midi Dress",
+                    description: "Flattering wrap style midi dress",
+                    image: "images/western/Midi Dress - Wrap Style.jpg"
+                },
+                {
+                    id: 69,
+                    name: "Midi Dress - Pleated Elegant",
+                    category: "western",
+                    type: "Midi Dress",
+                    description: "Elegant pleated midi for semi-formal events",
+                    image: "images/western/Midi Dress - Pleated Elegant.jpg"
+                },
+                {
+                    id: 70,
+                    name: "Midi Dress - Button Down",
+                    category: "western",
+                    type: "Midi Dress",
+                    description: "Stylish button down midi dress",
+                    image: "images/western/Midi Dress - Button Down.jpg"
+                },
+                {
+                    id: 71,
+                    name: "Jumpsuit - Wide Leg Party Wear",
+                    category: "western",
+                    type: "Jumpsuit",
+                    description: "Trendy wide leg jumpsuit for parties",
+                    image: "images/western/Jumpsuit - Wide Leg Party Wear.jpg"
+                },
+                {
+                    id: 72,
+                    name: "Romper - Summer Playsuit",
+                    category: "western",
+                    type: "Jumpsuit",
+                    description: "Cute summer romper for casual occasions",
+                    image: "images/western/Romper - Summer Playsuit.jpg"
+                },
+                {
+                    id: 73,
+                    name: "Skater Dress - Floral Print",
+                    category: "western",
+                    type: "Skater Dress",
+                    description: "Fun floral print skater dress",
+                    image: "images/western/Skater Dress - Floral Print.jpg"
+                },
+                {
+                    id: 74,
+                    name: "Skater Dress - Solid Colors",
+                    category: "western",
+                    type: "Skater Dress",
+                    description: "Classic solid color skater dress",
+                    image: "images/western/Skater Dress - Solid Colors.jpg"
+                }
+            ]
+        };
+
+        let cart = [];
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            populateFeaturedProducts();
+            populateProductPages();
+            showPage('home');
+        });
+
+        function generateOrderId() {
+            const date = new Date();
+            const year = date.getFullYear().toString().slice(-2);
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const time = String(date.getHours()).padStart(2, '0') + String(date.getMinutes()).padStart(2, '0');
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `SRJ${year}${month}${day}-${time}-${random}`;
+        }
+
+        function showPage(pageId) {
+            const pages = ['home', 'collections', 'sarees', 'ethnic', 'western', 'cart', 'preorder', 'contact', 'sizeguide', 'care', 'return'];
+
+            pages.forEach(page => {
+                const element = document.getElementById(page + 'Page');
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+
+                if (pageId === 'cart') {
+                    displayCartItems();
+                }
+
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks) {
+                    navLinks.classList.remove('active');
+                }
+
+                updateActiveNavLink(pageId);
+            }
+        }
+
+        function updateActiveNavLink(currentPage) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const pageMap = {
+                'home': 'Home',
+                'collections': 'Collections',
+                'sarees': 'Sarees',
+                'ethnic': 'Ethnic Wear',
+                'western': 'Dresses',
+                'preorder': 'Preorder',
+                'contact': 'Contact',
+                'cart': 'Cart'
+            };
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                const linkText = link.textContent.trim();
+                if (pageMap[currentPage] === linkText) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function populateFeaturedProducts() {
+            const featuredContainer = document.getElementById('featuredProducts');
+            if (!featuredContainer) return;
+
+            const allProducts = [...products.sarees.slice(0, 2), ...products.ethnic.slice(0, 2), ...products.western.slice(0, 2)];
+
+            featuredContainer.innerHTML = allProducts.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <div class="product-image" data-label="${product.type}" style="background: linear-gradient(135deg, ${getGradientColor(product.category)});">
+                        <img src="${product.image}" alt="${product.name}" style="opacity: 0.8;">
+                    </div>
+                    <div class="product-info">
+                        <h4>${product.name}</h4>
+                        <p>${product.description}</p>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getGradientColor(category) {
+            if (category === 'sarees') return '#ff9a9e 0%, #fad0c4 100%';
+            if (category === 'ethnic') return '#a18cd1 0%, #fbc2eb 100%';
+            if (category === 'western') return '#ffecd2 0%, #fcb69f 100%';
+            return '#667eea 0%, #764ba2 100%';
+        }
+
+        function populateProductPages() {
+            const sareesContainer = document.getElementById('sareesProducts');
+            if (sareesContainer) {
+                sareesContainer.innerHTML = products.sarees.map(product => `
+                    <div class="product-card" onclick="showProductDetail(${product.id})">
+                        <div class="product-image" data-label="${product.type}" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+                            <img src="${product.image}" alt="${product.name}" style="opacity: 0.8;">
+                        </div>
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p><strong>${product.type}</strong></p>
+                            <p>${product.description}</p>
+                            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const ethnicContainer = document.getElementById('ethnicProducts');
+            if (ethnicContainer) {
+                ethnicContainer.innerHTML = products.ethnic.map(product => `
+                    <div class="product-card" onclick="showProductDetail(${product.id})">
+                        <div class="product-image" data-label="${product.type}" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                            <img src="${product.image}" alt="${product.name}" style="opacity: 0.8;">
+                        </div>
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p><strong>${product.type}</strong></p>
+                            <p>${product.description}</p>
+                            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const westernContainer = document.getElementById('westernProducts');
+            if (westernContainer) {
+                westernContainer.innerHTML = products.western.map(product => `
+                    <div class="product-card" onclick="showProductDetail(${product.id})">
+                        <div class="product-image" data-label="${product.type}" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <img src="${product.image}" alt="${product.name}" style="opacity: 0.8;">
+                        </div>
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p><strong>${product.type}</strong></p>
+                            <p>${product.description}</p>
+                            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getProductById(id) {
+            const allProducts = [...products.sarees, ...products.ethnic, ...products.western];
+            return allProducts.find(product => product.id === id);
+        }
+
+        function showProductDetail(productId) {
+            const product = getProductById(productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productModal');
+            const detailsContainer = document.getElementById('productDetails');
+
+            detailsContainer.innerHTML = `
+                <div style="text-align: center;">
+                    <div class="product-image" style="width: 300px; height: 300px; margin: 0 auto 1rem;">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <h2>${product.name}</h2>
+                    <p style="color: #cd6829; font-weight: 600; margin: 0.5rem 0;">${product.type}</p>
+                    <p style="margin: 1rem 0; color: #666;">${product.description}</p>
+                    <button class="add-to-cart" style="margin-top: 1rem;" onclick="addToCart(${product.id}); closeProductModal();">Add to Cart</button>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        function addToCart(productId) {
+            const product = getProductById(productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            showNotification('Product added to cart!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            displayCartItems();
+        }
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function displayCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 0; color: #666;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🛍️</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some beautiful items to get started!</p>
+                        <button class="cta-button" style="margin-top: 1rem;" onclick="showPage('collections')">Shop Now</button>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.type}</p>
+                        <p>Quantity: ${item.quantity}</p>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                </div>
+            `).join('');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('totalItems').textContent = totalItems;
+            cartSummary.style.display = 'block';
+        }
+
+        function showLoginModal() {
+            if (currentUser) {
+                if (confirm('You are already logged in. Do you want to logout?')) {
+                    logout();
+                }
+                return;
+            }
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function logout() {
+            currentUser = null;
+            showNotification('Logged out successfully!');
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+
+            if (!currentUser) {
+                showNotification('Please login first to proceed with preorder');
+                showLoginModal();
+                return;
+            }
+
+            document.getElementById('checkoutModal').style.display = 'block';
+            const emailField = document.getElementById('emailCheckout');
+            if (currentUser && currentUser.email) {
+                emailField.value = currentUser.email;
+            }
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const userData = {
+                email: formData.get('email'),
+                loginTime: new Date().toISOString()
+            };
+
+            currentUser = userData;
+            closeLoginModal();
+            showNotification('Successfully logged in!');
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const submitButton = document.getElementById('submitPreorder');
+            submitButton.innerHTML = '<span class="loading"></span> Processing...';
+            submitButton.disabled = true;
+
+            setTimeout(() => {
+                const formData = new FormData(this);
+
+                // Build complete address
+                const fullAddress = `${formData.get('houseNumber')}, ${formData.get('street')}${formData.get('landmark') ? ', Near ' + formData.get('landmark') : ''}`;
+
+                const orderData = {
+                    customerName: formData.get('fullName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    houseNumber: formData.get('houseNumber'),
+                    street: formData.get('street'),
+                    landmark: formData.get('landmark'),
+                    city: formData.get('city'),
+                    county: formData.get('county'),
+                    postcode: formData.get('postcode'),
+                    country: formData.get('country'),
+                    fullAddress: fullAddress,
+                    notes: formData.get('notes'),
+                    items: cart,
+                    orderDate: new Date().toISOString(),
+                    orderId: generateOrderId()
+                };
+
+                // Email to store owner
+                const storeEmailSubject = `New Preorder - ${orderData.orderId}`;
+                const storeEmailBody = `
+NEW PREORDER RECEIVED FROM MK fabric WEBSITE!
+
+Order ID: ${orderData.orderId}
+Date & Time: ${new Date().toLocaleString('en-GB')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CUSTOMER DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: ${orderData.customerName}
+Email: ${orderData.email}
+Phone: ${orderData.phone}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DELIVERY ADDRESS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+House/Flat No: ${orderData.houseNumber}
+Street: ${orderData.street}
+${orderData.landmark ? `Landmark: ${orderData.landmark}` : ''}
+City: ${orderData.city}
+${orderData.county ? `County/State: ${orderData.county}` : ''}
+Postcode: ${orderData.postcode}
+Country: ${orderData.country}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ITEMS ORDERED:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${cart.map((item, index) => `
+${index + 1}. ${item.name}
+   Type: ${item.type}
+   Quantity: ${item.quantity}
+   Category: ${item.category}
+`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ORDER SUMMARY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Items: ${cart.reduce((sum, item) => sum + item.quantity, 0)}
+Total Unique Products: ${cart.length}
+
+Special Instructions:
+${orderData.notes || 'None'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Please contact the customer within 24 hours with pricing and confirmation.
+
+MK fabric
+Ilford Market, High Road
+Ilford, IG1 1BY
+Phone: +44 7368325009
+Email: info@mkfabric.co.uk
+                `;
+
+                // Email to customer
+                const customerEmailSubject = `Order Confirmation - ${orderData.orderId} - MK fabric`;
+                const customerEmailBody = `
+Dear ${orderData.customerName},
+
+Thank you for your preorder with MK fabric!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ORDER CONFIRMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Order ID: ${orderData.orderId}
+Order Date: ${new Date().toLocaleString('en-GB')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+YOUR ORDER DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${cart.map((item, index) => `
+${index + 1}. ${item.name}
+   Type: ${item.type}
+   Quantity: ${item.quantity}
+`).join('\n')}
+
+Total Items: ${cart.reduce((sum, item) => sum + item.quantity, 0)}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DELIVERY ADDRESS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${orderData.houseNumber}, ${orderData.street}
+${orderData.landmark ? `Near ${orderData.landmark}` : ''}
+${orderData.city}${orderData.county ? `, ${orderData.county}` : ''}
+${orderData.postcode}
+${orderData.country}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT HAPPENS NEXT?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Our team will review your order
+✓ We will contact you within 24 hours with pricing details
+✓ Once confirmed, your order will be processed
+✓ Expected delivery: 2-3 weeks from confirmation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 Visit Us:
+MK fabric
+Ilford Market, High Road
+Ilford, IG1 1BY
+
+📞 Call Us: +44 7368325009
+📧 Email: info@mkfabric.co.uk
+💬 WhatsApp: +44 7368325009
+
+🕒 Store Hours:
+Monday - Saturday: 10:00 AM - 8:00 PM
+Sunday: 11:00 AM - 6:00 PM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Thank you for choosing MK fabric!
+We look forward to serving you.
+
+With warm regards,
+MK fabric Team
+
+Note: Please keep this order ID (${orderData.orderId}) for future reference.
+                `;
+
+                // Send email to store
+                const storeMailtoLink = `mailto:info@mkfabric.co.uk?subject=${encodeURIComponent(storeEmailSubject)}&body=${encodeURIComponent(storeEmailBody)}`;
+
+                // Send email to customer
+                const customerMailtoLink = `mailto:${orderData.email}?subject=${encodeURIComponent(customerEmailSubject)}&body=${encodeURIComponent(customerEmailBody)}`;
+
+                // Open both email windows
+                window.open(storeMailtoLink, '_blank');
+                setTimeout(() => {
+                    window.open(customerMailtoLink, '_blank');
+                }, 1000);
+
+                cart = [];
+                updateCartCount();
+                closeCheckoutModal();
+                showSuccessPage(orderData.orderId);
+
+                submitButton.innerHTML = 'Place Preorder';
+                submitButton.disabled = false;
+            }, 2000);
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const contactData = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                subject: formData.get('subject'),
+                message: formData.get('message')
+            };
+
+            const contactId = generateOrderId().replace('SRJ', 'CNT');
+            const emailSubject = `Contact Form - ${contactId} - ${contactData.subject}`;
+            const emailBody = `
+NEW CONTACT FORM SUBMISSION - MK fabric
+
+Contact ID: ${contactId}
+Date: ${new Date().toLocaleString('en-GB')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONTACT DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: ${contactData.name}
+Email: ${contactData.email}
+Phone: ${contactData.phone || 'Not provided'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUBJECT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${contactData.subject}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MESSAGE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${contactData.message}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Please respond to this inquiry at your earliest convenience.
+
+MK fabric
+Ilford Market, High Road
+Ilford, IG1 1BY
+Phone: +44 7368325009
+Email: info@mkfabric.co.uk
+            `;
+
+            const mailtoLink = `mailto:info@mkfabric.co.uk?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            window.open(mailtoLink, '_blank');
+
+            this.reset();
+            showNotification('Message sent successfully! We will get back to you soon.');
+        });
+
+        function showSuccessPage(orderId) {
+            const successHtml = `
+                <div class="page-content">
+                    <div style="text-align: center; padding: 5rem 2rem;">
+                        <div style="font-size: 5rem; color: #cd6829; margin-bottom: 2rem;">✅</div>
+                        <h1 style="color: #333; margin-bottom: 1rem;">Preorder Successful!</h1>
+                        <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+                            Thank you! Your order ID is: <strong style="color: #cd6829;">${orderId}</strong>
+                        </p>
+                        <div class="success-message">
+                            <p><strong>What happens next?</strong></p>
+                            <p>✓ Our team will review your order</p>
+                            <p>✓ We will contact you within 24 hours with pricing details</p>
+                            <p>✓ Once confirmed, your order will be processed</p>
+                            <p>✓ Expected delivery: 2-3 weeks from confirmation</p>
+                            <p style="margin-top: 1rem;"><strong>Check your email for order confirmation!</strong></p>
+                        </div>
+                        <div style="margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 10px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                            <h3 style="color: #cd6829; margin-bottom: 1rem;">Contact Us</h3>
+                            <p>📞 +44 7368325009</p>
+                            <p>📧 info@mkfabric.co.uk</p>
+                            <p>📍 MK fabric, Ilford Market<br>High Road, Ilford<br>IG1 1BY</p>
+                        </div>
+                        <div style="margin-top: 2rem;">
+                            <button class="cta-button" onclick="removeSuccessPage(); showPage('home')" style="margin-right: 1rem;">Continue Shopping</button>
+                            <button class="explore-btn" onclick="removeSuccessPage(); showPage('collections')">View Collections</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('[id$="Page"]').forEach(page => page.classList.add('hidden'));
+
+            const successPage = document.createElement('div');
+            successPage.innerHTML = successHtml;
+            successPage.id = 'tempSuccessPage';
+            document.body.appendChild(successPage);
+
+            setTimeout(() => {
+                removeSuccessPage();
+                showPage('home');
+            }, 90000);
+        }
+
+        function removeSuccessPage() {
+            const successPage = document.getElementById('tempSuccessPage');
+            if (successPage) {
+                document.body.removeChild(successPage);
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #cd6829;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 5px;
+                z-index: 3000;
+                font-weight: 500;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        window.addEventListener('click', function(e) {
+            const modals = ['productModal', 'loginModal', 'checkoutModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = '#fff';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+
+        console.log('✅ MK fabric website loaded successfully!');
+        console.log('🛍️ Total products: 74 (24 Sarees + 25 Ethnic + 25 Western)');
+        console.log('📍 Location: Ilford Market, High Road, Ilford, IG1 1BY');
+        console.log('📞 Contact: +44 7368325009');
+        console.log('📧 Email: info@mkfabric.co.uk');
+    </script>
+</body>
+
+</html>
